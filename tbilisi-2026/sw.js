@@ -1,4 +1,4 @@
-const KEY='trip-tbilisi-2026-',C=KEY+'20261215000634';
+const KEY='trip-tbilisi-2026-',C=KEY+'20261215191909';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','rubik-hebrew.woff2','rubik-latin.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(KEY)&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
